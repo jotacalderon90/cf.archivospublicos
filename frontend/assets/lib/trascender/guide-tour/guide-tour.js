@@ -3,7 +3,7 @@ const guideTour = function () {
     this.vm = null;
 
     this.config = {
-        storageKey: 'filemanager-tour-v1',
+        storageKey: `filemanager-tour-v1:${window.location.hostname}${window.location.pathname}`,
         steps: [],
         current: 0,
         active: false
