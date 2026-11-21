@@ -1,11 +1,15 @@
 <!--use:main-->
 
 <!--define:head-->
+<link rel="stylesheet" href="/assets/lib/trascender/guide-tour/guide-tour.css" />
 <link rel="stylesheet" href="filemanager/_.css" />
 <!--/define:head-->
 
 <!--define:script-->
 
+
+<script src="filemanager/guide-steps.js"></script>
+<script src="/assets/lib/trascender/guide-tour/guide-tour.js"></script>
 <script src="filemanager/_.js"></script>
 
 <!--/define:script-->
@@ -25,7 +29,9 @@
 		<main class="flex-grow-1 px-md-4 mb-4" style="min-width: 0;" v-show="filemanager.archive!=null">
 
 			<!-- Barra de acciones -->
-			<div class="btn-group btn-group-sm mt-4 flex-wrap gap-1">
+			<div 
+        class="btn-group btn-group-sm mt-4 flex-wrap gap-1" 
+        id="dv-botonera">
 
 				<a class="btn btn-outline-primary" target="_blank" title="Descargar" v-show="filemanager.isFile"
 					:href="filemanager.fullnameDOWNLOAD">
@@ -47,22 +53,26 @@
 				</button>
 
 			</div>
+      
+      <div id="dv-file">
 
-			<!-- Info del archivo/carpeta seleccionado -->
-			<div class="mt-2 mb-2" v-show="filemanager.archive!=null">
-				<small class="text-muted">
-					<i class="fa"
-						:class="filemanager.isFolder ? 'fa-folder text-warning' : 'fa-file text-secondary'"></i>
-					{{ filemanager.fullname }}
-				</small>
-			</div>
+        <!-- Info del archivo/carpeta seleccionado -->
+        <div class="mt-2 mb-2" v-show="filemanager.archive!=null">
+          <small class="text-muted">
+            <i class="fa"
+              :class="filemanager.isFolder ? 'fa-folder text-warning' : 'fa-file text-secondary'"></i>
+            {{ filemanager.fullname }}
+          </small>
+        </div>
 
-			<!-- Contenido -->
-			<div v-show="filemanager.isFile" class="mt-3">
-				<textarea rows="20" class="form-control font-monospace" v-show="filemanager.isTextFile"
-					v-model="filemanager.fileContent"></textarea>
-				<div class="dv-visualcontent" v-show="filemanager.isMediaFile"></div>
-			</div>
+        <!-- Contenido -->
+        <div v-show="filemanager.isFile" class="mt-3">
+          <textarea rows="20" class="form-control font-monospace" v-show="filemanager.isTextFile"
+            v-model="filemanager.fileContent"></textarea>
+          <div class="dv-visualcontent" v-show="filemanager.isMediaFile"></div>
+        </div>
+      
+      </div>
 
 		</main>
 	</div>
