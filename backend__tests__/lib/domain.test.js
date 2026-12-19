@@ -1,5 +1,3 @@
-'use strict';
-
 import domain from '../../backend/lib/domain.js';
 
 describe('domain', () => {
