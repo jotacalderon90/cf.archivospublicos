@@ -1,10 +1,8 @@
-'use strict';
+import constants from '../constants.js';
 
-const constants = require('../constants');
-
-const _constants = { ...constants };
+const _constants = structuredClone(constants);
 
 _constants.error.rest.total = 'Error al obtener total de carpetas';
 _constants.error.rest.collection = 'Error al obtener colleccion de carpetas';
 
-module.exports = _constants;
+export default _constants;

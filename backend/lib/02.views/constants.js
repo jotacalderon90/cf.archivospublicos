@@ -1,9 +1,7 @@
-'use strict';
+import constants from '../constants.js';
 
-const constants = require('../constants');
-
-const _constants = { ...constants };
+const _constants = structuredClone(constants);
 
 _constants.error.rest.index = 'Error al generar pagina de inicio';
 
-module.exports = _constants;
+export default _constants;

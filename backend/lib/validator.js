@@ -1,8 +1,6 @@
-'use strict';
+import z from 'zod';
 
-const { z } = require('zod');
-
-module.exports = {
+export default {
   b64: z
     .string()
     .trim()

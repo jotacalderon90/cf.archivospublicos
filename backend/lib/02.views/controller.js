@@ -1,17 +1,17 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+import response from 'cl.jotacalderon.cf.framework/lib/response.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const response = require('cl.jotacalderon.cf.framework/lib/response');
+import constants from './constants.js';
 
-const constants = require('./constants');
+import domain from '../domain.js';
 
-const domain = require('../domain');
+const logger = log(import.meta.filename);
 
-module.exports = {
+export default {
   index: async function (req, res) {
     try {
       res.render('filemanager/_', {
-        __hostArchivosPublicos: domain.getHostArchivosPublicos(req)
+        __hostArchivosPublicos: domain.getHostArchivosPublicos(req),
       });
     } catch (error) {
       logger.error(error, req.headers.host);

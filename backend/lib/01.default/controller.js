@@ -1,15 +1,15 @@
-'use strict';
+import fs from 'fs';
 
-const fs = require('fs');
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+import response from 'cl.jotacalderon.cf.framework/lib/response.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const response = require('cl.jotacalderon.cf.framework/lib/response');
+import constants from './constants.js';
 
-const constants = require('./constants');
+const logger = log(import.meta.filename);
 
 const fileCache = new Map();
 
-module.exports = {
+export default {
   favicon: async function (req, res) {
     try {
       if (fileCache.has(req.headers.host)) {
