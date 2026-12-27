@@ -22,7 +22,7 @@ if (host) {
 
   try {
     // 'wx': escribe solo si el archivo no existe
-    fs.writeFileSync(archivo, 'hola :)', { flag: 'wx' });
+    fs.writeFileSync(archivo, 'hola :) :) :)', { flag: 'wx' });
     logger.info(`Archivo creado: ${archivo}`);
   } catch (error) {
     if (error.code !== 'EEXIST') throw error;
