@@ -14,7 +14,7 @@ export default {
 
       if (!parseResult.success) {
         logger.error(constants.error.validacion, req.headers.host);
-        response.renderError(req, res, constants.error.validacion);
+        response.APIError(req, res, constants.error.validacion);
         return;
       }
 
@@ -23,7 +23,7 @@ export default {
       res.send({ data: respuesta });
     } catch (error) {
       logger.error(error, req.headers.host);
-      response.renderError(
+      response.APIError(
         req,
         res,
         constants.error.rest.total + ' ' + constants.error.controlador
@@ -37,7 +37,7 @@ export default {
 
       if (!parseResult.success) {
         logger.error(constants.error.validacion, req.headers.host);
-        response.renderError(req, res, constants.error.validacion);
+        response.APIError(req, res, constants.error.validacion);
         return;
       }
 
@@ -46,7 +46,7 @@ export default {
       res.send({ data: respuesta });
     } catch (error) {
       logger.error(error, req.headers.host);
-      response.renderError(
+      response.APIError(
         req,
         res,
         constants.error.rest.collection + ' ' + constants.error.controlador
@@ -60,7 +60,7 @@ export default {
 
       if (!parseResult.success) {
         logger.error(constants.error.validacion, req.headers.host);
-        response.renderError(req, res, constants.error.validacion);
+        response.APIError(req, res, constants.error.validacion);
         return;
       }
 
@@ -69,7 +69,7 @@ export default {
       res.send({ data: respuesta });
     } catch (error) {
       logger.error(error, req.headers.host);
-      response.renderError(req, res, constants.error.rest.read + ' ' + constants.error.controlador);
+      response.APIError(req, res, constants.error.rest.read + ' ' + constants.error.controlador);
     }
   },
 

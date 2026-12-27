@@ -22,7 +22,7 @@ if (host) {
 
   if (!fs.existsSync(ruta)) {
     fs.mkdirSync(ruta, { recursive: true }); // crea todos los niveles que falten
-    console.log(`Carpeta creada: ${ruta}`);
+    log.info(`Carpeta creada: ${ruta}`);
   }
   
   logger.info('TEST_HOST');

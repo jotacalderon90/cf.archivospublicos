@@ -15,7 +15,7 @@ export default {
       });
     } catch (error) {
       logger.error(error, req.headers.host);
-      response.APIError(req, res, constants.error.rest.index + ' ' + constants.error.controlador);
+      response.renderError(req, res, constants.error.rest.index + ' ' + constants.error.controlador);
     }
   },
 };
