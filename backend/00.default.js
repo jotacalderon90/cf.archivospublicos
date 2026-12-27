@@ -16,12 +16,17 @@ if (host) {
   }
 
   const ruta = path.join(hostDir, 'assets');
+  const archivo = path.join(ruta, 'demo.txt');
   
-  if (!fs.existsSync(ruta)) {
-    fs.mkdirSync(ruta, { recursive: true }); // crea todos los niveles que falten
-    logger.info(`Carpeta creada: ${ruta}`);
-  } else {
-    logger.info(`Carpeta no creada :|`);
+  fs.mkdirSync(ruta, { recursive: true });
+
+  try {
+    // 'wx': escribe solo si el archivo no existe
+    fs.writeFileSync(archivo, 'hola :)', { flag: 'wx' });
+    logger.info(`Archivo creado: ${archivo}`);
+  } catch (error) {
+    if (error.code !== 'EEXIST') throw error;
+    logger.info(`El archivo ya existe: ${archivo}`);
   }
   
 }
