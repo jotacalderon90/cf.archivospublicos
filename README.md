@@ -61,7 +61,7 @@ C --> F[Copiar Url]
 ```mermaid
 graph TD
 A[Sistema externo] --> B[Carga recurso]
-B[Sistema externo] --> C[Desde html]
+B[Carga recurso] --> C[Desde html]
 B[Sistema externo] --> D[Desde javascript]
 B[Sistema externo] --> E[Desde css]
 ```
