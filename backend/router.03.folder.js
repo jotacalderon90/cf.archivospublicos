@@ -3,12 +3,26 @@ import controlador from './lib/03.folder/controller.js';
 export default {
   /**
    * @swagger
-   * /api/filemanager/folder/:id/total:
+   * /api/filemanager/folder/{id}/total:
    *   get:
    *     tags:
    *       - Folder
    *     summary: total de carpetas
    *     description: total de carpetas
+   *     parameters:
+   *       - in: path
+   *         name: id
+   *         required: true
+   *         description: Identificador de la carpeta codificado en base64
+   *         schema:
+   *           type: string
+   *     responses:
+   *       200:
+   *         description: OK
+   *         content:
+   *           application/json:
+   *             schema:
+   *               type: object
    */
   //@route('/api/filemanager/folder/:id/total')
   //@method(['get'])
@@ -16,12 +30,26 @@ export default {
 
   /**
    * @swagger
-   * /api/filemanager/folder/:id/collection:
+   * /api/filemanager/folder/{id}/collection:
    *   get:
    *     tags:
    *       - Folder
-   *     summary: colecction de carpetas
-   *     description: colecction de carpetas
+   *     summary: colección de carpetas
+   *     description: colección de carpetas
+   *     parameters:
+   *       - in: path
+   *         name: id
+   *         required: true
+   *         description: Identificador de la carpeta codificado en base64
+   *         schema:
+   *           type: string
+   *     responses:
+   *       200:
+   *         description: OK
+   *         content:
+   *           application/json:
+   *             schema:
+   *               type: object
    */
   //@route('/api/filemanager/folder/:id/collection')
   //@method(['get'])
